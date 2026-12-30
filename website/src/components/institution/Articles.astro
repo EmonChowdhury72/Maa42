@@ -1,0 +1,52 @@
+---
+import { articles, type Article } from "../../config/institution/records";
+interface Props {
+  kind: Article["kind"];
+}
+const records = articles.filter((row) => row.kind === Astro.props.kind);
+---
+
+{records.length ? (
+  records.map((record) => (
+    <article class="reading" id={record.slug} tabindex="-1">
+      <p class="rubric">{record.topic}</p>
+      <h2>{record.title}</h2>
+      <p class="standfirst">{record.summary}</p>
+      <p>
+        By {record.author} ·{" "}
+        <time datetime={record.publishedOn}>{record.publishedOn}</time>
+      </p>
+      {record.kind === "education" && (
+        <p>
+          Clinically reviewed by {record.clinicalReview.reviewer},{" "}
+          {record.clinicalReview.role} ·{" "}
+          <time datetime={record.clinicalReview.reviewedOn}>
+            {record.clinicalReview.reviewedOn}
+          </time>
+        </p>
+      )}
+      {record.sections.map((section) => (
+        <section>
+          <h3>{section.heading}</h3>
+          <p>{section.body}</p>
+        </section>
+      ))}
+      {record.kind === "education" && (
+        <section>
+          <h3>References</h3>
+          <ul>
+            {record.references.map((ref) => (
+              <li>
+                <a href={ref.href} rel="noreferrer">
+                  {ref.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  ))
+) : (
+  <slot />
+)}

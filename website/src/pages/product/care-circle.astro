@@ -1,0 +1,68 @@
+---
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import OpenApp from "../../components/OpenApp.astro";
+import Portrait from "../../components/products/Portrait.astro";
+import Phone from "../../components/products/Phone.astro";
+import Guide from "../../components/products/Guide.astro";
+import { sophia } from "../../config/products";
+import { Heart, Users, Stethoscope, FileText, ArrowDown } from "@lucide/astro";
+---
+
+<ProductLayout
+  title="Care Circle | Contacts and sharing"
+  description="Learn how Care Circle in the Maa42 beta organizes your contacts, prepares a visit summary and lets you decide whether to share a downloaded copy."
+>
+  <section class="feature family">
+    <div class="frame">
+      <div class="lead">
+        <p class="eyeline">Care Circle · Available in Beta</p>
+        <h1>
+          Your people, <em>your choice.</em>
+        </h1>
+        <p>
+          A partner who can come to a visit. A parent who can help at home. Keep
+          the people you rely on in one place and choose what to tell them.
+        </p>
+        <div class="action-row">
+          <OpenApp safety />
+          <a class="plain" href="#sharing">
+            How sharing works <ArrowDown size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <Portrait family />
+    </div>
+  </section>
+  <div id="sharing" tabindex="-1">
+    <Guide
+      mode="circle"
+      heading="You decide what leaves the app."
+      next={sophia}
+    >
+      <div class="contact-art">
+        <Phone>
+          <div class="mini-title">Care Circle</div>
+          <div class="contacts">
+            {(
+              [
+                [Heart, "Partner"],
+                [Users, "Family"],
+                [Stethoscope, "My doctor"],
+              ] as const
+            ).map(([Icon, label]) => (
+              <div>
+                <Icon size={18} aria-hidden="true" />
+                {label}
+              </div>
+            ))}
+          </div>
+          <div class="summary-preview">
+            <FileText size={18} aria-hidden="true" />
+            Visit summary
+          </div>
+          <small>Review before sharing</small>
+        </Phone>
+      </div>
+    </Guide>
+  </div>
+</ProductLayout>

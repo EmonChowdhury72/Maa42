@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  links: [string, string][];
+  level?: "h2" | "h3";
+}
+const { title, links, level: Heading = "h3" } = Astro.props;
+---
+
+<nav aria-label={title} class="footer-group">
+  <Heading>{title}</Heading>
+  {links.map(([label, path]) => (
+    <a href={path}>{label}</a>
+  ))}
+</nav>

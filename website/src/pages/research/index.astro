@@ -1,0 +1,139 @@
+---
+import ResearchLayout from "../../layouts/ResearchLayout.astro";
+import ReadingLink from "../../components/research/ReadingLink.astro";
+import { priorities } from "../../config/research";
+import { publications } from "../../config/publications";
+import { ArrowDown, Plus } from "@lucide/astro";
+---
+
+<ResearchLayout
+  title="Science & Research | Maternal health"
+  description="Explore Maa42’s proposed research on pregnancy, postpartum recovery and responsible AI, from the questions we want to ask to how we would evaluate them."
+>
+  <header class="cover">
+    <div class="reading-width">
+      <div class="cover-copy">
+        <p class="byline">Science &amp; Research</p>
+        <h1>
+          Advancing maternal health through <em>science and technology.</em>
+        </h1>
+        <p class="deck">
+          What would make digital support more useful to mothers in Bangladesh?
+          Our proposed research starts with everyday questions about pregnancy
+          and life after birth.
+        </p>
+        <a class="btn primary" href="#priorities">
+          Explore research priorities <ArrowDown size={18} aria-hidden="true" />
+        </a>
+      </div>
+      <img
+        width="1254"
+        height="1254"
+        fetchpriority="high"
+        src="/research/print-640.webp"
+        srcset="/research/print-640.webp 640w, /research/print-1254.webp 1254w"
+        sizes="(max-width: 760px) 95vw, (max-width: 1360px) 46vw, 620px"
+        alt="AI-generated illustration of a mother cradling her newborn against a coral sun."
+      />
+    </div>
+  </header>
+  <section id="priorities" tabindex="-1" class="reading-width chapter spread">
+    <div>
+      <p class="byline">Proposed priorities</p>
+      <h2>
+        Questions we want to <em>explore</em>
+      </h2>
+      <p>
+        Each question starts with a decision a family might face. These are
+        proposals. We have no active or completed studies to report here.
+      </p>
+    </div>
+    <div class="questions">
+      {priorities.map(({ title, question, approach }, i) => (
+        <details open={i === 0}>
+          <summary>
+            <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+            {title}
+            <Plus size={21} aria-hidden="true" />
+          </summary>
+          <div>
+            <p>{question}</p>
+            <p>{approach}</p>
+          </div>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section id="unit" tabindex="-1" class="wash">
+    <div class="reading-width chapter spread">
+      <div>
+        <p class="byline">Proposed unit</p>
+        <h2>Clinical Research Unit</h2>
+      </div>
+      <div>
+        <p class="deck">
+          We propose bringing clinicians, researchers and designers together to
+          examine how families understand maternal health information and where
+          a digital tool might cause harm.
+        </p>
+        <ReadingLink href="/research/clinical-research-unit">
+          Explore the proposed unit
+        </ReadingLink>
+      </div>
+    </div>
+  </section>
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Scientific integrity</p>
+      <h2>
+        What would count as <em>evidence?</em>
+      </h2>
+    </div>
+    <div class="digest">
+      <div>
+        <h3>Methods and responsible AI</h3>
+        <p>
+          Start with published evidence. Test AI answers against fictional
+          scenarios, involve qualified human reviewers and collect only what the
+          question requires. Report mistakes and uncertainty alongside useful
+          results.
+        </p>
+        <ReadingLink href="/research/methodology">
+          Read the proposed methods
+        </ReadingLink>
+      </div>
+      <div>
+        <h3>Publications and updates</h3>
+        {publications.length ? (
+          <p>{publications[0].title}</p>
+        ) : (
+          <p>
+            No verified Maa42 publications or study results are listed yet. The
+            library explains how we would distinguish a protocol, a preprint and
+            a peer-reviewed article.
+          </p>
+        )}
+        <ReadingLink href="/research/publications">
+          Visit the publication library
+        </ReadingLink>
+      </div>
+    </div>
+  </section>
+  <section class="paper" id="collaborations" tabindex="-1">
+    <div class="reading-width chapter spread">
+      <div>
+        <p class="byline">Collaboration</p>
+        <h2>Bring a research question</h2>
+      </div>
+      <div>
+        <p class="deck">
+          We welcome conversations with researchers and institutions interested
+          in maternal health, equitable access and the safe use of technology.
+        </p>
+        <ReadingLink href="/research/collaborations">
+          Explore research collaborations
+        </ReadingLink>
+      </div>
+    </div>
+  </section>
+</ResearchLayout>

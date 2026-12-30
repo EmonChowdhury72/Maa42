@@ -1,0 +1,75 @@
+---
+import PublicShell from "./PublicShell.astro";
+import { groups, pathOf } from "../config/navigation";
+import { ChevronDown } from "@lucide/astro";
+import "../../fonts/source-serif-4/index.css";
+import "../../fonts/source-serif-4/wght-italic.css";
+import "../styles/research.css";
+import serif from "../../fonts/source-serif-4/files/source-serif-4-latin-wght-normal.woff2?url";
+interface Props {
+  title: string;
+  description: string;
+}
+const path = pathOf(Astro.url.pathname);
+const links = groups
+  .find((g) => g.id === "research")!
+  .links.map(({ href, label }) => ({
+    href,
+    label: label.replace(/^Research /, ""),
+  }));
+---
+
+<PublicShell {...Astro.props}>
+  <link
+    slot="head"
+    rel="preload"
+    href={serif}
+    as="font"
+    type="font/woff2"
+    crossorigin="anonymous"
+  />
+  <div class="science">
+    <nav class="research-nav" aria-label="Research sections">
+      <div class="reading-width">
+        <details>
+          <summary>
+            Research sections <ChevronDown aria-hidden="true" size={18} />
+          </summary>
+          <div>
+            {links.map(({ label, href }) => (
+              <a href={href} aria-current={path === href ? "page" : undefined}>
+                {label}
+              </a>
+            ))}
+          </div>
+        </details>
+        <div class="wide-links">
+          {links.map(({ label, href }) => (
+            <a href={href} aria-current={path === href ? "page" : undefined}>
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+    <slot />
+  </div>
+</PublicShell>
+<script>
+  const sections = document.querySelector<HTMLDetailsElement>(
+    ".research-nav details",
+  )!;
+  sections.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && sections.open) {
+      sections.open = false;
+      sections.querySelector("summary")?.focus();
+    }
+  });
+  sections.addEventListener("focusout", (e) => {
+    if (e.relatedTarget instanceof Node && !sections.contains(e.relatedTarget))
+      sections.open = false;
+  });
+  window.addEventListener("pagehide", () => {
+    sections.open = false;
+  });
+</script>

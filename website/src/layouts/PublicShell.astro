@@ -1,0 +1,86 @@
+---
+import "../../fonts/manrope/index.css";
+import "../../fonts/inter/index.css";
+import "../styles/tokens.css";
+import "../styles/ui.css";
+import "../styles/shell.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { pathOf } from "../config/navigation";
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description } = Astro.props;
+const path = pathOf(Astro.url.pathname);
+const domain = "https://www.maa42.com";
+const canonical =
+  domain +
+  (path === "/professionals/medical-students"
+    ? "/professionals/students"
+    : path);
+const metadata = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  name: title,
+  description,
+  url: canonical,
+  inLanguage: "en",
+  publisher: {
+    "@type": "Organization",
+    name: "Maa42",
+    url: domain + "/",
+    logo: domain + "/maa42.svg",
+  },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="robots"
+      content={
+        !["/terms", "/medical-disclaimer", "/privacy", "/safety"].includes(path)
+          ? "index,follow"
+          : "noindex,nofollow"
+      }
+    />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="icon" type="image/svg+xml" href="/maa42.svg" />
+    {description && <meta name="description" content={description} />}
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={title + " · Maa42"} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Maa42" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={domain + "/company/dhaka-1440.webp"} />
+    <meta
+      property="og:image:alt"
+      content="An illustrated mother and child by the Dhaka riverfront."
+    />
+    <script
+      type="application/ld+json"
+      is:inline
+      set:html={JSON.stringify(metadata).replaceAll("<", "\\u003c")}
+    />
+    <slot name="head" />
+    <title>{title} · Maa42</title>
+  </head>
+  <body id="top" tabindex="-1">
+    <a href="#main" class="skip-link">
+      Skip to content
+    </a>
+    <Header path={pathOf(Astro.url.pathname)} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../shell";
+    </script>
+  </body>
+</html>

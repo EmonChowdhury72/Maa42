@@ -1,0 +1,18 @@
+---
+import { Signal, Wifi, BatteryFull } from "@lucide/astro";
+import Mark from "../Mark.astro";
+---
+
+<figure class="handset">
+  <div class="glass">
+    <div class="signal" aria-hidden="true">
+      9:41<span></span>
+      <Signal size={13} />
+      <Wifi size={13} />
+      <BatteryFull size={16} />
+    </div>
+    <Mark />
+    <slot />
+  </div>
+  <figcaption>Illustrative example · Fictional data</figcaption>
+</figure>

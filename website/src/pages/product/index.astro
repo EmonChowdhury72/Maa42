@@ -1,0 +1,145 @@
+---
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import OpenApp from "../../components/OpenApp.astro";
+import Portrait from "../../components/products/Portrait.astro";
+import Phone from "../../components/products/Phone.astro";
+import Precaution from "../../components/products/Precaution.astro";
+import Selector from "../../components/products/Selector.astro";
+import { tools, bot } from "../../config/products";
+import { ArrowDown, ArrowRight, Info, ChevronRight } from "@lucide/astro";
+---
+
+<ProductLayout
+  title="Product overview | Pregnancy and postpartum tools"
+  description="Explore the Maa42 beta, from pregnancy to the first 42 days after birth. See how Sophia AI, Recovery Tracker and Care Circle work and where their limits are."
+>
+  <section class="feature overview">
+    <div class="frame">
+      <div class="lead">
+        <p class="eyeline">The Maa42 app</p>
+        <h1>
+          From pregnancy to <em>life after birth.</em>
+        </h1>
+        <p>
+          Ask everyday questions, follow your recovery and bring your support
+          circle closer. Three tools in one maternal health app.
+        </p>
+        <div class="action-row">
+          <OpenApp safety />
+          <a href="#tools" class="plain">
+            Explore the tools <ArrowDown size={18} aria-hidden="true" />
+          </a>
+        </div>
+      </div>
+      <div class="overview-art">
+        <Portrait />
+        <Phone>
+          <div class="mini-title">Your pregnancy</div>
+          <div class="weekdial">
+            <span>Week</span>
+            <strong>24</strong>
+            <small>of 40</small>
+          </div>
+          <div class="shortcuts">
+            {tools.map(({ label, icon: Icon }) => (
+              <div>
+                <Icon size={16} aria-hidden="true" />
+                {label}
+                <ChevronRight size={14} aria-hidden="true" />
+              </div>
+            ))}
+          </div>
+        </Phone>
+      </div>
+    </div>
+  </section>
+  <section class="frame tool-list band" id="tools" tabindex="-1">
+    <div>
+      <p class="eyeline">Available in Beta</p>
+      <h2>One app, three ways to support you.</h2>
+    </div>
+    <div>
+      {tools.map(({ icon: Icon, label, benefit, href }) => (
+        <a href={href}>
+          <span class="disc">
+            <Icon size={25} aria-hidden="true" />
+          </span>
+          <div>
+            <h3>{label}</h3>
+            <p>{benefit}</p>
+          </div>
+          <ArrowRight size={22} aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="journey-demo band" data-examples>
+    <div class="frame">
+      <div>
+        <p class="eyeline">Your timeline</p>
+        <h2>
+          Weeks before birth.
+          <br />
+          Days after.
+        </h2>
+        <p>Choose a stage to see how the tracker changes.</p>
+        <Selector label="Example stage" choices={["Pregnancy", "Postpartum"]} />
+      </div>
+      <div class="milestones" aria-live="polite">
+        {[
+          [
+            "Week",
+            24,
+            40,
+            "During pregnancy, the tracker shows your week and trimester.",
+          ],
+          [
+            "Day",
+            9,
+            42,
+            "After birth, count days and make a separate mood note when you want to keep a record.",
+          ],
+        ].map(([unit, n, total, caption], i) => (
+          <div data-example aria-hidden={i !== 0}>
+            <p>Fictional example</p>
+            <strong>
+              {unit} {n} <span>of {total}</span>
+            </strong>
+            <div class="ticks" aria-hidden="true">
+              {Array.from({ length: Number(total) }, (_, index) => (
+                <i class:list={{ elapsed: index < Number(n) }}></i>
+              ))}
+            </div>
+            <p>{caption}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <section class="limits frame band">
+    <div>
+      <p class="eyeline">Safety &amp; availability</p>
+      <h2>Know the limits.</h2>
+    </div>
+    <div>
+      <h3>Check AI answers with your doctor</h3>
+      <p>
+        Sophia and AI-drafted summaries may be incomplete or wrong. Maa42 cannot
+        diagnose or prescribe. Questions and summary requests may go to an AI
+        provider.
+      </p>
+      <div class="notice">
+        <Info size={22} aria-hidden="true" />
+        <div>
+          <h3>MaterniBot · Under development</h3>
+          <p>
+            This separate companion prototype is under privacy review. Other
+            users may see entries. Do not enter personal or health information.
+          </p>
+          <a href={bot.href}>Read the prototype notice</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <Precaution />
+</ProductLayout>

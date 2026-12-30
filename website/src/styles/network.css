@@ -1,0 +1,186 @@
+.network .limit {
+  max-width: 1240px;
+  width: min(90%, 1240px);
+  margin-inline: auto;
+}
+.network :is(.net-top, .net-steps) .limit {
+  display: grid;
+  grid-template-columns: 1fr 0.88fr;
+  align-items: center;
+  gap: 5%;
+}
+.net-top {
+  background: var(--ivory);
+  padding-block: clamp(48px, 6.4vw, 100px);
+}
+.net-tag {
+  font-size: 0.77rem;
+  text-transform: uppercase;
+  letter-spacing: 0.135em;
+  color: var(--action);
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.net-tag:before {
+  content: "";
+  width: 32px;
+  height: 3px;
+  background: var(--coral);
+}
+.network h1 {
+  font-size: clamp(2.3rem, 4.23vw, 4.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.052em;
+}
+.network em {
+  font: italic 450 1.07em/1.08 var(--serif);
+  display: block;
+  color: var(--action);
+}
+.net-intro {
+  font-size: clamp(1rem, 1.32vw, 1.22rem);
+  line-height: 1.65;
+  max-width: 50ch;
+  margin: 24px 0 28px;
+}
+.net-links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.network .btn {
+  padding: 13px 20px;
+}
+.network figure {
+  position: relative;
+  margin: 0;
+}
+.network figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 46% 46% 18px 18px / 50% 50% 18px 18px;
+  object-fit: cover;
+  aspect-ratio: 1.14;
+}
+.network figcaption {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: #00262bd9;
+  font-size: 0.75rem;
+  color: white;
+  border-radius: 99px;
+  padding: 5px 12px;
+}
+.network aside {
+  background: white;
+  border-radius: 20px;
+  border: 1px solid var(--edge);
+  padding: clamp(24px, 3.5vw, 54px);
+}
+.network aside div + div,
+.network aside div + p {
+  border-top: 1px solid var(--edge);
+  padding-top: 18px;
+  margin-top: 18px;
+}
+.net-band {
+  padding-block: clamp(50px, 6vw, 88px);
+  scroll-margin-top: 88px;
+}
+.network h2 {
+  font-size: clamp(1.9rem, 3vw, 3rem);
+  letter-spacing: -0.047em;
+}
+.network aside h2 {
+  font-size: 1.4rem;
+}
+.network :is(h2, h3) + p,
+.net-steps p + p {
+  margin-top: 12px;
+}
+.net-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5%;
+  margin-top: 36px;
+}
+.net-columns div {
+  border-top: 1px solid var(--edge);
+  padding-top: 24px;
+}
+.net-columns svg {
+  color: var(--action);
+  margin-bottom: 14px;
+}
+.net-steps {
+  background: var(--panel);
+}
+.net-steps .limit {
+  align-items: start !important;
+}
+.net-steps .btn {
+  margin-top: 26px;
+}
+.net-steps ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.net-steps li {
+  position: relative;
+  counter-increment: step;
+  padding-left: 56px;
+}
+.net-steps li:before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute;
+  left: 0;
+  top: -4px;
+  font-weight: 650;
+  color: var(--pressed);
+  background: var(--selected);
+  border-radius: 50%;
+  padding: 8px;
+  text-align: center;
+  width: 40px;
+  box-sizing: border-box;
+}
+.net-steps li + li {
+  margin-top: 28px;
+}
+@media (max-width: 960px) {
+  .network :is(.net-top, .net-steps) .limit,
+  .net-columns {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    max-width: 680px;
+  }
+  .network figure img {
+    aspect-ratio: 1.55;
+    border-radius: var(--r-lg);
+  }
+  .network h1 {
+    font-size: clamp(1.95rem, 7.9vw, 3.6rem);
+  }
+  .network .limit {
+    width: calc(100% - 40px);
+  }
+}
+@media (max-width: 550px) {
+  .net-links .btn {
+    width: 100%;
+  }
+  .net-top {
+    padding-block: 40px;
+  }
+  .net-intro {
+    margin: 18px 0 22px;
+  }
+}

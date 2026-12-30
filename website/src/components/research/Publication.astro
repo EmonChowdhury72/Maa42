@@ -1,0 +1,36 @@
+---
+import { ArrowUpRight } from "@lucide/astro";
+import { sourceURL, type Publication } from "../../config/publications";
+interface Props {
+  record: Publication;
+}
+const { record } = Astro.props;
+const date = new Intl.DateTimeFormat("en-GB", {
+  dateStyle: "long",
+  timeZone: "UTC",
+}).format(new Date(record.date));
+---
+
+<article class="citation" id={record.id}>
+  <p class="meta">
+    {record.type} · {record.review} · {record.area}
+  </p>
+  <h3>{record.title}</h3>
+  <p>{record.authors.join(", ")}</p>
+  <p class="meta">
+    {record.venue} · <time datetime={record.date}>{date}</time>
+  </p>
+  <details>
+    <summary>Abstract and limitations</summary>
+    <p>{record.abstract}</p>
+    <p>
+      <strong>Limitations</strong> {record.limitations}
+    </p>
+  </details>
+  <a class="reading-link" href={sourceURL(record.identifier)} rel="noreferrer">
+    {record.identifier.kind === "doi"
+      ? "DOI " + record.identifier.value
+      : "View original publication"}
+    <ArrowUpRight size={18} aria-hidden="true" />
+  </a>
+</article>

@@ -1,0 +1,376 @@
+.institutional {
+  --breath: clamp(52px, 6vw, 90px);
+  font-size: clamp(1rem, 1.18vw, 1.09rem);
+  line-height: 1.68;
+  overflow-wrap: break-word;
+}
+.institutional .measure {
+  width: min(1216px, calc(100% - var(--page-edge) * 2));
+  margin-inline: auto;
+}
+.institutional .block {
+  padding-block: var(--breath);
+}
+.institutional .split {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 10%;
+  align-items: start;
+}
+.institutional .paper,
+.folio-intro {
+  background: var(--paper);
+}
+.institutional .tint {
+  background: var(--selected);
+}
+.institutional [id] {
+  scroll-margin-top: 16px;
+}
+.institutional :is(h1, h2, dt) {
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+.institutional h1 {
+  font-size: clamp(2.6rem, 5.1vw, 4.8rem);
+  line-height: 1.1;
+}
+.institutional h2 {
+  font-size: clamp(1.875rem, 3vw, 2.9rem);
+  line-height: 1.16;
+}
+.institutional :is(h1, h2) em {
+  font: italic 445 1.064em/1.03 var(--serif);
+  color: var(--action);
+}
+.institutional .standfirst {
+  font-size: clamp(1.08rem, 1.42vw, 1.31rem);
+  line-height: 1.6;
+  text-wrap: pretty;
+  max-width: 56ch;
+}
+.institutional :is(p, h1, h2, h3) + p {
+  margin-top: 16px;
+}
+.institutional .rubric {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 675 0.755rem/1.45 var(--body);
+  letter-spacing: 0.135em;
+  text-transform: uppercase;
+  color: var(--action);
+  margin-bottom: 20px;
+}
+.institutional .rubric:before {
+  content: "";
+  width: 30px;
+  height: 3px;
+  background: var(--coral);
+  flex: none;
+}
+.institutional .forward {
+  width: fit-content;
+  max-width: 100%;
+  font-size: 0.95rem;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+.institutional .forward.primary {
+  margin-top: 26px;
+  padding: 13px 24px;
+}
+.institutional .text-link:hover,
+.institutional .contents nav a:hover {
+  text-decoration: underline;
+}
+.institutional .forward svg {
+  transition: transform var(--quick);
+}
+.institutional .forward:hover svg {
+  transform: translateX(3px);
+}
+.institutional .section-index {
+  border-bottom: 1px solid var(--edge);
+}
+.institutional .section-index .measure {
+  display: flex;
+  justify-content: center;
+  gap: clamp(24px, 3.5vw, 56px);
+}
+.institutional .section-index a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  color: var(--text);
+  font-size: 0.93rem;
+  font-weight: 550;
+  text-decoration: none;
+  text-align: center;
+}
+.institutional .section-index a:hover {
+  color: var(--action);
+  text-decoration: underline;
+}
+.institutional .section-index a[aria-current] {
+  box-shadow: inset 0 -2px var(--action);
+  color: var(--action);
+  font-weight: 650;
+}
+.institutional .folio-intro .measure {
+  padding-block: var(--breath);
+  align-items: center;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 7%;
+}
+.folio-intro em {
+  display: block;
+}
+.institutional .folio-lines,
+.institutional dd,
+.institutional .plain-list {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.folio-lines div + div,
+.digest > div + div,
+.reading + .reading {
+  border-top: 1px solid #c8d8d8;
+  padding-top: 26px;
+  margin-top: 28px;
+}
+.institutional dt {
+  font: 680 clamp(1.19rem, 1.7vw, 1.5rem)/1.32 var(--heading);
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.institutional dd,
+.institutional .digest p {
+  margin-top: 10px;
+}
+.institutional .plain-list li {
+  padding-block: 14px;
+  border-bottom: 1px solid var(--edge);
+  font-weight: 540;
+}
+.institutional .plain-list li:first-child {
+  padding-top: 0;
+}
+.institutional .directory-links > div {
+  border-top: 1px solid #b9cdcc;
+  padding-block: 12px;
+}
+.institutional .directory-links > div:last-child {
+  border-bottom: 1px solid #b9cdcc;
+}
+.institutional .directory-links .forward {
+  margin: 0;
+  width: 100%;
+  font: 655 clamp(1.05rem, 1.5vw, 1.35rem)/1.4 var(--heading);
+  letter-spacing: -0.02em;
+}
+.institutional .directory-links .forward svg:last-child {
+  margin-left: auto;
+}
+.institutional .directory-links p {
+  padding-bottom: 14px;
+  margin-top: 6px;
+  max-width: 52ch;
+}
+.institutional .bio {
+  display: flex;
+  gap: var(--s8);
+  flex-wrap: wrap;
+}
+.institutional .bio img {
+  width: min(100%, 320px);
+  height: auto;
+  border-radius: var(--r-md);
+}
+.institutional .bio > div {
+  flex: 1 1 300px;
+}
+.institutional .reading {
+  max-width: 72ch;
+  margin-inline: auto;
+}
+.institutional .reading section {
+  margin-top: 32px;
+}
+.resource-cover .measure {
+  display: grid;
+  grid-template-columns: 1fr 0.84fr;
+  align-items: center;
+  gap: 7%;
+  padding-block: clamp(42px, 5vw, 76px);
+}
+.resource-cover img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.23;
+  object-fit: cover;
+  border-radius: 46% 46% var(--r-lg) var(--r-lg);
+}
+.resource-cover .standfirst {
+  margin-top: 24px;
+}
+.institutional .journal {
+  padding-block: clamp(44px, 5vw, 74px);
+}
+.institutional .journal h1 {
+  font-size: clamp(2.35rem, 4.7vw, 4.5rem);
+}
+.institutional .journal .standfirst {
+  max-width: 64ch;
+}
+.institutional .contents {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.43fr) minmax(0, 1fr);
+  gap: 9%;
+}
+.institutional .contents nav {
+  align-self: start;
+}
+.institutional .contents nav a {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 44px;
+  padding-block: 6px;
+  font-weight: 550;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+.institutional .contents h2 {
+  font-size: clamp(1.55rem, 2.45vw, 2.22rem);
+  letter-spacing: -0.035em;
+}
+.institutional .legal-section + .legal-section,
+.institutional .faq-group + .faq-group {
+  margin-top: 48px;
+}
+.institutional .legal-section + .legal-section {
+  border-top: 1px solid var(--edge);
+  padding-top: 40px;
+}
+.institutional .faq-group .folds {
+  margin-top: 18px;
+}
+.institutional .folds details {
+  border-top: 1px solid #c8d8d8;
+}
+.institutional .folds details:last-child {
+  border-bottom: 1px solid #c8d8d8;
+}
+.institutional .folds summary {
+  padding: 20px 0;
+  font: 650 clamp(1.08rem, 1.32vw, 1.24rem)/1.45 var(--heading);
+  letter-spacing: -0.016em;
+}
+.institutional .folds summary:is(:hover, :focus-visible),
+.institutional .folds details[open] summary {
+  color: var(--action);
+}
+.institutional .folds details[open] {
+  padding-bottom: 19px;
+}
+.institutional .folds details[open] svg {
+  transform: rotate(45deg);
+}
+.institutional .folds details a {
+  padding-block: 0;
+  margin-top: 8px;
+}
+.institutional .folds p {
+  max-width: 64ch;
+}
+@media (min-width: 900px) and (min-height: 660px) {
+  .institutional .contents nav {
+    position: sticky;
+    top: calc(var(--header-height) + 36px);
+  }
+}
+@media (max-width: 980px) {
+  .institutional .split,
+  .institutional .contents {
+    gap: 6%;
+  }
+  .institutional .folio-intro h1 {
+    font-size: clamp(2.18rem, 4.8vw, 3.25rem);
+  }
+}
+@media (max-width: 760px) {
+  .institutional .measure {
+    max-width: 590px;
+  }
+  .institutional .split,
+  .institutional .contents,
+  .institutional .folio-intro .measure,
+  .resource-cover .measure {
+    grid-template-columns: 100%;
+    gap: 28px;
+  }
+  .institutional h1,
+  .institutional .folio-intro h1 {
+    font-size: clamp(2.27rem, 9.7vw, 3.4rem);
+  }
+  .institutional .folio-intro .measure {
+    gap: 18px;
+    padding-block: 42px;
+  }
+  .institutional .section-index .measure {
+    gap: 0 16px;
+  }
+  .institutional .section-index a {
+    font-size: 0.84rem;
+  }
+  .institutional .rubric {
+    font-size: 0.71rem;
+    margin-bottom: 15px;
+  }
+  .resource-cover img {
+    aspect-ratio: 1.75;
+    border-radius: var(--r-lg);
+  }
+  .institutional .contents nav {
+    border-bottom: 1px solid var(--edge);
+    padding-bottom: 18px;
+  }
+  .institutional .contents nav .rubric {
+    margin-bottom: 8px;
+  }
+  .institutional .contents nav a {
+    font-size: 0.91rem;
+  }
+}
+@media (max-width: 540px) {
+  .institutional .section-index .measure {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+  .institutional .section-index a {
+    min-height: 44px;
+    font-size: 0.86rem;
+  }
+  .institutional .section-index a[aria-current] {
+    background: var(--selected);
+    box-shadow: none;
+    border-radius: var(--r-sm);
+  }
+  .institutional .section-index {
+    padding-block: 5px;
+  }
+}
+
+/* Reserve the three-line title while the two display fonts load on phones. */
+@media (max-width: 430px) {
+  .resource-cover h1 {
+    min-block-size: 3lh;
+  }
+  .resource-cover h1 em {
+    display: block;
+  }
+}

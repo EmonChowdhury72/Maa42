@@ -1,0 +1,88 @@
+---
+import Institution from "../layouts/Institution.astro";
+import Intro from "../components/institution/Intro.astro";
+import Lines from "../components/institution/Lines.astro";
+import Link from "../components/institution/Link.astro";
+import { disciplines } from "../config/institution/company";
+import { jobs } from "../config/institution/records";
+---
+
+<Institution
+  title="Careers & Internships | Company"
+  description="Explore the culture Maa42 wants to build, future areas of work, vacancy status and the separate Professional Network."
+  group="company"
+>
+  <Intro
+    eyebrow="Working at Maa42"
+    heading="Careers and"
+    accent="internships"
+    summary="We want to build a team that listens to mothers, explains difficult ideas plainly and speaks up when a product decision could put someone at risk."
+  >
+    <Link href="#openings">View openings</Link>
+  </Intro>
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Areas of work</p>
+      <h2>
+        Different skills, <em>one purpose</em>
+      </h2>
+      <p>
+        Our aim is to make support between appointments easier to use. These are
+        areas where we could grow.
+      </p>
+    </div>
+    <Lines rows={disciplines} />
+  </section>
+  <section class="paper" id="openings" tabindex="-1">
+    <div class="measure block split">
+      <h2>Current openings</h2>
+      <div>
+        {jobs.length ? (
+          jobs.map((job) => (
+            <article>
+              <p class="rubric">{job.kind}</p>
+              <h3>{job.title}</h3>
+              <p>
+                {job.location} · Closes{" "}
+                <time datetime={job.closes}>{job.closes}</time>
+              </p>
+              <p>{job.summary}</p>
+              <Link href={job.applicationURL}>View position</Link>
+            </article>
+          ))
+        ) : (
+          <>
+            <p class="standfirst">
+              No confirmed vacancies or research internships are listed at
+              present.
+            </p>
+            <p>
+              Please keep your CV and identity documents private. We do not
+              accept applications by general inquiry.
+            </p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+  <section class="measure block split">
+    <h2>Doctors and medical students</h2>
+    <div>
+      <p>
+        The Professional Network is a separate initiative for educational and
+        research contributions. Participation is separate from employment and
+        research internships.
+      </p>
+      <Link href="/professionals">Explore the Professional Network</Link>
+    </div>
+  </section>
+</Institution>
+
+<style>
+  /* Keep the accent on its own line throughout the mobile font swap. */
+  @media (max-width: 30rem) {
+    h2 em {
+      display: block;
+    }
+  }
+</style>

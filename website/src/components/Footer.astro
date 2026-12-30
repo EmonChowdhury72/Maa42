@@ -1,0 +1,46 @@
+---
+import { ArrowUp, Info } from "@lucide/astro";
+import FooterGroup from "./FooterGroup.astro";
+import { home, footerGroups, trust } from "../config/navigation";
+---
+
+<footer id="site-footer" class="institution">
+  <div class="limit">
+    <div class="directory">
+      <div class="organization">
+        <a class="brand" href={home.href} aria-label={home.label}>
+          <img src="/maa42-light.svg" alt="Maa42" width="149" height="45" />
+        </a>
+        <p>Digital tools for mothers during pregnancy and after birth.</p>
+      </div>
+      {footerGroups.map((group) => (
+        <FooterGroup {...group} level="h2" />
+      ))}
+      <div class="mobile-trust">
+        <FooterGroup
+          title="Legal & Trust"
+          level="h2"
+          links={trust.map(({ href, label }) => [label, href])}
+        />
+      </div>
+    </div>
+    <div class="emergency">
+      <Info size={18} aria-hidden="true" />
+      <p>
+        Maa42 does not provide emergency services. In an emergency, call your
+        local emergency number.
+      </p>
+      <a class="to-top" href="#top" aria-label="Back to top">
+        <ArrowUp size={18} aria-hidden="true" />
+      </a>
+    </div>
+    <div class="legal-row">
+      <small>© {new Date().getUTCFullYear()} Maa42. All rights reserved.</small>
+      <nav aria-label="Legal and trust">
+        {trust.map(({ href, label }) => (
+          <a href={href}>{label}</a>
+        ))}
+      </nav>
+    </div>
+  </div>
+</footer>

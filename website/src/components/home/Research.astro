@@ -1,0 +1,26 @@
+---
+import Action from "./Action.astro";
+import { research } from "../../config/home";
+---
+
+<section class="research space" id="research" aria-labelledby="research-title">
+  <div class="inner split">
+    <div>
+      <p class="kicker">Science &amp; research</p>
+      <h2 id="research-title">Questions worth asking.</h2>
+      <p>{research.intro}</p>
+      <Action
+        link={{ label: "Explore Our Research", href: research.href }}
+        kind="text"
+      />
+    </div>
+    <ol>
+      {research.questions.map((text, i) => (
+        <li>
+          <span aria-hidden="true">0{i + 1}</span>
+          <em>{text}</em>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

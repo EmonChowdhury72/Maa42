@@ -1,0 +1,47 @@
+---
+interface Props {
+  label: string;
+  choices: string[];
+  selected?: number;
+}
+const { label, choices, selected = 0 } = Astro.props;
+---
+
+<div class="pick" role="group" aria-label={label}>
+  {choices.map((choice, i) => (
+    <button type="button" aria-pressed={i === selected ? "true" : "false"}>
+      {choice}
+    </button>
+  ))}
+</div>
+<script>
+  for (const pick of document.querySelectorAll<HTMLElement>(".pick")) {
+    const root = pick.closest<HTMLElement>("[data-examples]")!;
+    const controls = Array.from(pick.querySelectorAll("button"));
+    const panels = root.querySelectorAll<HTMLElement>("[data-example]");
+    if (controls.length !== panels.length) continue;
+    function select(index: number) {
+      controls.forEach((button, i) => {
+        button.setAttribute("aria-pressed", String(i === index));
+        panels[i].setAttribute("aria-hidden", String(i !== index));
+      });
+    }
+    controls.forEach((button, i) => {
+      button.onclick = () => select(i);
+      button.onkeydown = (e) => {
+        if (!["ArrowRight", "ArrowLeft", "Home", "End"].includes(e.key)) return;
+        e.preventDefault();
+        const next =
+          e.key === "Home"
+            ? 0
+            : e.key === "End"
+              ? controls.length - 1
+              : (i + (e.key === "ArrowRight" ? 1 : -1) + controls.length) %
+                controls.length;
+        controls[next].focus();
+        select(next);
+      };
+    });
+    pick.dataset.ready = "true";
+  }
+</script>

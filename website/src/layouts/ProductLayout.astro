@@ -1,0 +1,87 @@
+---
+import PublicShell from "./PublicShell.astro";
+import { modules } from "../config/products";
+import { pathOf } from "../config/path";
+import { ChevronDown } from "@lucide/astro";
+import "../../fonts/source-serif-4/wght-italic.css";
+import "../styles/products.css";
+import manrope from "../../fonts/manrope/files/manrope-latin-wght-normal.woff2?url";
+import serif from "../../fonts/source-serif-4/files/source-serif-4-latin-wght-italic.woff2?url";
+interface Props {
+  title: string;
+  description: string;
+}
+const path = pathOf(Astro.url.pathname);
+---
+
+<PublicShell {...Astro.props}>
+  <Fragment slot="head">
+    {(path.endsWith("/maternibot") ? [manrope] : [manrope, serif]).map(
+      (font) => (
+        <link
+          rel="preload"
+          href={font}
+          as="font"
+          type="font/woff2"
+          crossorigin="anonymous"
+        />
+      ),
+    )}
+  </Fragment>
+  <div class="suite">
+    <noscript>
+      <style is:inline>
+        .suite .pick,
+        .suite .product-nav .frame button,
+        .suite .prompt-label {
+          display: none;
+        }
+        .suite .product-nav #other-tools a {
+          display: flex !important;
+        }
+      </style>
+    </noscript>
+    <nav class="product-nav" aria-label="Products">
+      <div class="frame">
+        <button type="button" aria-controls="other-tools" aria-expanded="false">
+          All products <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        <div id="other-tools">
+          {modules.map(({ label, href, icon: Glyph }) => (
+            <a href={href} aria-current={path === href ? "page" : undefined}>
+              <Glyph size={17} aria-hidden="true" />
+              {label}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+    <slot />
+  </div>
+  <script>
+    const nav = document.querySelector<HTMLElement>(".product-nav")!;
+    const button = nav.querySelector("button")!;
+    const close = () => button.setAttribute("aria-expanded", "false");
+    button.onclick = () =>
+      button.getAttribute("aria-expanded") === "true"
+        ? close()
+        : button.setAttribute("aria-expanded", "true");
+    nav.addEventListener("keydown", (e) => {
+      if (
+        e.key === "Escape" &&
+        button.getAttribute("aria-expanded") === "true"
+      ) {
+        close();
+        button.focus();
+      }
+    });
+    document.addEventListener("click", (e) => {
+      if (e.target instanceof Node && !nav.contains(e.target)) close();
+    });
+    nav.addEventListener("focusout", (e) => {
+      if (e.relatedTarget instanceof Node && !nav.contains(e.relatedTarget))
+        close();
+    });
+    window.addEventListener("pagehide", close);
+  </script>
+</PublicShell>

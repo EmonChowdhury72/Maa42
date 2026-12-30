@@ -1,0 +1,41 @@
+---
+import Institution from "../layouts/Institution.astro";
+import Link from "../components/institution/Link.astro";
+import { trustPages } from "../config/institution/trust";
+export function getStaticPaths() {
+  return trustPages.map((page) => ({
+    params: { id: page.href.slice(1) },
+    props: page,
+  }));
+}
+const { title, description, label, intro, sections } = Astro.props;
+---
+
+<Institution title={title} description={description}>
+  <header class="paper">
+    <div class="measure journal">
+      <p class="rubric">{label}</p>
+      <h1>{title}</h1>
+      <p class="standfirst">{intro}</p>
+    </div>
+  </header>
+  <div class="measure block contents">
+    <nav aria-label="On this page">
+      <p class="rubric">On this page</p>
+      {sections.map((section) => (
+        <a href={"#" + section.id}>{section.title}</a>
+      ))}
+    </nav>
+    <div>
+      {sections.map(({ id, title: heading, paragraphs, link }) => (
+        <section class="legal-section" id={id} tabindex="-1">
+          <h2>{heading}</h2>
+          {paragraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+          {link && <Link href={link[1]}>{link[0]}</Link>}
+        </section>
+      ))}
+    </div>
+  </div>
+</Institution>

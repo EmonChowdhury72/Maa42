@@ -1,0 +1,85 @@
+---
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import OpenApp from "../../components/OpenApp.astro";
+import Phone from "../../components/products/Phone.astro";
+import Guide from "../../components/products/Guide.astro";
+import Selector from "../../components/products/Selector.astro";
+import { questions, tracker } from "../../config/products";
+import { Sparkles } from "@lucide/astro";
+---
+
+<ProductLayout
+  title="Sophia AI | Maternal health questions"
+  description="See scripted examples of Sophia AI, the Maa42 beta companion for pregnancy and postpartum questions. Learn how it uses your stage and when to ask your doctor."
+>
+  <section class="feature chat" data-examples>
+    <div class="frame">
+      <div class="lead">
+        <p class="eyeline">Sophia AI · Available in Beta</p>
+        <h1>
+          Questions come up <em>between visits.</em>
+        </h1>
+        <p>
+          Sophia AI offers plain-language information for your stage of
+          pregnancy or recovery. It can help you find words for a conversation
+          with your doctor.
+        </p>
+        <div class="action-row">
+          <OpenApp safety />
+        </div>
+        <p class="prompt-label">Choose a scripted conversation</p>
+        <Selector
+          label="Scripted conversation"
+          choices={questions.map((q) => q.label)}
+        />
+      </div>
+      <div class="chat-art">
+        <svg
+          class="ripple"
+          viewBox="0 0 620 560"
+          fill="none"
+          aria-hidden="true"
+        >
+          {Array.from({ length: 16 }, (_, i) => (
+            <ellipse
+              cx="310"
+              cy="280"
+              rx="290"
+              ry="175"
+              transform={"rotate(" + (-36 + 4 * i) + " 310 280)"}
+            />
+          ))}
+        </svg>
+        <Phone>
+          <div class="sophia-symbol">
+            <Sparkles size={27} aria-hidden="true" />
+          </div>
+          <div class="mini-title">Sophia AI</div>
+          <div aria-live="polite">
+            {questions.map((q, i) => (
+              <div data-example aria-hidden={i !== 0} class="conversation">
+                <p class="ask">{q.question}</p>
+                <p class="reply">{q.answer}</p>
+              </div>
+            ))}
+          </div>
+          <small>Scripted example · No live chat</small>
+        </Phone>
+      </div>
+    </div>
+  </section>
+  <Guide
+    mode="sophia"
+    heading="A starting point for your next conversation."
+    next={tracker}
+  />
+</ProductLayout>
+
+<style>
+  /* At compact laptop widths the fallback font takes a fourth line. */
+  @media (62rem < width <= 69rem) {
+    .lead h1 + p {
+      min-block-size: 4lh;
+    }
+  }
+</style>

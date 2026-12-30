@@ -1,0 +1,35 @@
+---
+import { hero } from "../../config/home";
+import Action from "./Action.astro";
+---
+
+<section id="welcome" class="welcome" aria-labelledby="intro-title">
+  <div class="hero-image">
+    <img
+      src="/home/mother-1280.webp"
+      srcset="/home/mother-828.webp 828w, /home/mother-1280.webp 1280w, /home/mother-1881.webp 1881w"
+      sizes="(max-width: 46rem) 160vw, (max-width: 62rem) 115vw, 90vw"
+      width="1881"
+      height="836"
+      fetchpriority="high"
+      alt="A mother gently touching her nose to her sleeping newborn’s forehead. AI-generated illustration."
+    />
+    <svg class="thread" viewBox="0 0 360 156" fill="none" aria-hidden="true">
+      <path
+        d="M2 160Q53 101 143 111C225 121 210 21 175 56C161 69 174 90 175 88C184 47 149 29 141 54C130 90 211 170 369 27"
+        pathLength="1"
+      />
+    </svg>
+  </div>
+  <div class="limit">
+    <h1 id="intro-title">
+      Building the future <br />
+      of <em>maternal health.</em>
+    </h1>
+    <p>{hero.intro}</p>
+    <div class="actions">
+      <Action link={hero.explore} />
+      <Action link={hero.professionals} kind="secondary" />
+    </div>
+  </div>
+</section>

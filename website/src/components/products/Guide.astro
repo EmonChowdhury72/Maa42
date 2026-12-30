@@ -1,0 +1,59 @@
+---
+import { ArrowRight, Plus } from "@lucide/astro";
+import { faq, overview, steps } from "../../config/products";
+import Precaution from "./Precaution.astro";
+interface Props {
+  mode: keyof typeof faq;
+  heading: string;
+  next: { label: string; href: string };
+}
+const { mode, heading, next } = Astro.props;
+---
+
+<section class:list={["walk", mode, "band"]}>
+  <div class="frame">
+    <div class="walk-intro">
+      <p class="eyeline">
+        {mode === "circle" ? "Consent & sharing" : "How it works"}
+      </p>
+      <h2>{heading}</h2>
+      <slot />
+    </div>
+    <ol>
+      {steps[mode].map(([title, body], i) => (
+        <li>
+          <span aria-hidden="true">0{i + 1}</span>
+          <div>
+            <h3>{title}</h3>
+            <p>{body}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<Precaution />
+<section class="frame qa band">
+  <div>
+    <p class="eyeline">FAQs</p>
+    <h2>Common questions</h2>
+  </div>
+  <div>
+    {faq[mode].map(([question, answer]) => (
+      <details>
+        <summary>
+          {question}
+          <Plus size={20} aria-hidden="true" />
+        </summary>
+        <p>{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>
+<nav class="frame onwards" aria-label="More products">
+  <a href={overview.href}>Product overview</a>
+  <a href={next.href}>
+    Explore {next.label}
+    <ArrowRight size={18} aria-hidden="true" />
+  </a>
+</nav>

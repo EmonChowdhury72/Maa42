@@ -1,0 +1,130 @@
+---
+import Institution from "../layouts/Institution.astro";
+import Link from "../components/institution/Link.astro";
+import { mailbox } from "../config/release";
+import {
+  ArrowUpRight,
+  MessagesSquare,
+  Handshake,
+  Landmark,
+  BookOpen,
+} from "@lucide/astro";
+const paths = [
+  [
+    "general",
+    "General inquiries",
+    "Company questions, media requests and website feedback.",
+    MessagesSquare,
+  ],
+  [
+    "partnerships",
+    "Strategic partnerships",
+    "Introduce your organization and the idea you’d like to explore.",
+    Handshake,
+  ],
+  [
+    "investment",
+    "Investment inquiries",
+    "Request an introductory conversation. Leave out financial documents and deal terms.",
+    Landmark,
+  ],
+  [
+    "research",
+    "Research collaborations",
+    "Share a research question or area of interest. Omit study records and participant details.",
+    BookOpen,
+  ],
+] as const;
+---
+
+<Institution
+  title="Get in Touch | Contact Maa42"
+  description="Email Maa42 about the company, partnerships, investment or research. Please leave out personal health information and confidential records."
+>
+  <header class="paper">
+    <div class="measure block split">
+      <div>
+        <p class="rubric">Contact Maa42</p>
+        <h1>
+          Get in <em>touch.</em>
+        </h1>
+        <p class="standfirst">
+          Choose a topic to open a draft in your email app. All inquiries go to
+          the same address.
+        </p>
+        <a class="text-link" href={"mailto:" + mailbox}>
+          {mailbox}
+        </a>
+      </div>
+      <div class="directory-links">
+        {paths.map(([id, label, text, Icon]) => (
+          <div id={id} tabindex="-1">
+            <a
+              class="text-link forward"
+              href={
+                "mailto:" +
+                mailbox +
+                "?subject=" +
+                encodeURIComponent("Maa42 · " + label)
+              }
+              aria-label={"Email Maa42 about " + label.toLowerCase()}
+            >
+              <Icon size={22} aria-hidden="true" />
+              {label}
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <p>{text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </header>
+  <section id="safety" tabindex="-1" class="measure block split">
+    <h2>
+      Before you <em>write</em>
+    </h2>
+    <div>
+      <p class="standfirst">
+        Do not send medical records, symptoms, patient identifiers, credentials
+        or confidential attachments.
+      </p>
+      <p>
+        Maa42 does not provide emergency services. This inbox cannot provide
+        medical advice or urgent help. In an emergency, call your local
+        emergency number.
+      </p>
+      <Link href="/privacy#website">How email contact works</Link>
+    </div>
+  </section>
+  <section class="tint">
+    <div class="measure block split">
+      <h2>Looking for something else?</h2>
+      <div class="directory-links">
+        <div>
+          <Link href="/professionals">Professional Network</Link>
+          <p>Applications are closed. Please keep your credentials private.</p>
+        </div>
+        <div id="early-access" tabindex="-1">
+          <Link href="/faq#beta">Questions about the beta</Link>
+          <p>We do not collect early-access requests here.</p>
+        </div>
+        <div id="maternibot" tabindex="-1">
+          <Link href="/safety#data">Prototype privacy warning</Link>
+          <p>
+            Other users may see MaterniBot entries. Do not enter personal or
+            health information there.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Institution>
+<style>
+  .paper .text-link {
+    overflow-wrap: anywhere;
+    max-width: 100%;
+  }
+  .paper .standfirst {
+    margin-block: 24px 12px;
+  }
+</style>

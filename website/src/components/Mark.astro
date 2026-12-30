@@ -1,0 +1,11 @@
+---
+interface Props {
+  label?: boolean;
+}
+const { label = true } = Astro.props;
+---
+
+<span class="mark">
+  <img src="/maa42.svg" alt={label ? "" : "Maa42"} width="64" height="64" />
+  {label && <span>Maa42</span>}
+</span>

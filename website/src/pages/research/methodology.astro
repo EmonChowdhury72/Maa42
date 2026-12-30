@@ -1,0 +1,82 @@
+---
+import ResearchLayout from "../../layouts/ResearchLayout.astro";
+import Masthead from "../../components/research/Masthead.astro";
+import IndexList from "../../components/research/IndexList.astro";
+import ReadingLink from "../../components/research/ReadingLink.astro";
+import { ArrowUpRight } from "@lucide/astro";
+import { methods, reading } from "../../config/research";
+---
+
+<ResearchLayout
+  title="Research Methodology | Evaluation and responsible AI"
+  description="Read Maa42’s proposed standards for evidence review, responsible AI, usability, ethics, data minimization and transparent reporting."
+>
+  <Masthead
+    label="Proposed standards"
+    lead="Research"
+    accent="methodology"
+    description="A useful evaluation should explain what was tested, who might be left out and where the evidence ends. Here is how we propose to approach that work."
+  />
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Current practice</p>
+      <h2>What we’ve tested</h2>
+    </div>
+    <div>
+      <p class="deck">
+        Maa42’s development team has checked this website’s layouts, keyboard
+        navigation and accessibility. We have also tested professional
+        onboarding with fictional accounts.
+      </p>
+      <p>
+        Clinical safety and AI accuracy require separate evaluation. We have no
+        clinical validation, ethics approval or regulatory authorization to
+        report for the proposed research.
+      </p>
+    </div>
+  </section>
+  <section class="paper">
+    <div class="reading-width chapter spread">
+      <div>
+        <p class="byline">Planned methods</p>
+        <h2>
+          From question to <em>report</em>
+        </h2>
+        <p>The methods would depend on the question and the risks involved.</p>
+        <aside class="references" aria-label="External guidance">
+          <h3>External reading</h3>
+          {reading.map(({ label, href, by }) => (
+            <a href={href} rel="noreferrer">
+              <span>
+                <strong>{by}</strong> · {label}
+              </span>
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+          ))}
+        </aside>
+      </div>
+      <IndexList items={methods} />
+    </div>
+  </section>
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Example evaluation</p>
+      <h2>Can a reader spot a missing detail?</h2>
+    </div>
+    <div>
+      <p class="deck">
+        In a proposed comparison of two recovery summaries, reviewers could
+        check whether each summary preserves the details in a fictional source.
+        A separate usability study could examine whether readers notice an
+        omission.
+      </p>
+      <p>
+        Accurate transcription and reader understanding are different outcomes.
+        Neither alone would establish an improvement in health.
+      </p>
+      <ReadingLink href="/research/publications">
+        View the publication library
+      </ReadingLink>
+    </div>
+  </section>
+</ResearchLayout>

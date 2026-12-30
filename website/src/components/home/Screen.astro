@@ -1,0 +1,60 @@
+---
+import { Sparkles, Heart, Users, UserRound, Stethoscope } from "@lucide/astro";
+import type { products } from "../../config/home";
+interface Props {
+  id: (typeof products)[number]["id"];
+  label: string;
+}
+const { id, label } = Astro.props;
+---
+
+<figure class="example">
+  <div class="device" aria-hidden="true">
+    <div class="speaker"></div>
+    <div class="mock">
+      <strong>{label}</strong>
+      {id === "sophia" && (
+        <>
+          <div class="spark">
+            <Sparkles size={32} />
+          </div>
+          <b>What’s on your mind?</b>
+          <div class="question">How can I prepare for my next visit?</div>
+          <div class="answer">
+            You could make a list of changes you’ve noticed and questions you’d
+            like to ask.
+          </div>
+        </>
+      )}
+      {id === "recovery-tracker" && (
+        <>
+          <div class="day">
+            <b>Day 9</b> of 42
+          </div>
+          <b>Daily check-in</b>
+          <div class="answer">
+            <Heart size={18} /> How is your energy today?
+          </div>
+        </>
+      )}
+      {id === "care-circle" && (
+        <>
+          <div class="spark">
+            <Users size={32} />
+          </div>
+          <b>My contacts</b>
+          <div class="answer">
+            <UserRound size={18} /> Partner
+          </div>
+          <div class="answer">
+            <Heart size={18} /> Family
+          </div>
+          <div class="answer">
+            <Stethoscope size={18} /> My doctor
+          </div>
+        </>
+      )}
+    </div>
+  </div>
+  <figcaption>Illustrative example</figcaption>
+</figure>

@@ -1,0 +1,73 @@
+---
+import ResearchLayout from "../../layouts/ResearchLayout.astro";
+import Masthead from "../../components/research/Masthead.astro";
+import IndexList from "../../components/research/IndexList.astro";
+import ReadingLink from "../../components/research/ReadingLink.astro";
+import { opportunities } from "../../config/research";
+---
+
+<ResearchLayout
+  title="Research Collaborations | Institutions and independent researchers"
+  description="Explore potential collaboration with Maa42 on maternal health, health economics, responsible AI and accessible product development."
+>
+  <Masthead
+    label="Potential collaborations"
+    lead="Research"
+    accent="collaborations"
+    description="We welcome questions from institutions and independent researchers about pregnancy, postpartum health and the role of technology in daily life."
+  />
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Areas for discussion</p>
+      <h2>
+        Where we could <em>work together</em>
+      </h2>
+      <p>
+        These examples describe possible projects. No institutional affiliations
+        or agreements are implied.
+      </p>
+    </div>
+    <IndexList items={opportunities} />
+  </section>
+  <section class="wash">
+    <div class="reading-width chapter spread">
+      <div>
+        <p class="byline">Before a project begins</p>
+        <h2>Agree on responsibilities</h2>
+      </div>
+      <div>
+        <p class="deck">
+          A proposal should define the question, the roles of each contributor
+          and the decisions the work could inform.
+        </p>
+        <p>
+          Before starting, collaborators would need to agree on funding
+          disclosures, authorship, independent review, publication rights and
+          data protection. Participation grants no access to patient records.
+        </p>
+        <ReadingLink href="/research/methodology">
+          Read the proposed methods
+        </ReadingLink>
+      </div>
+    </div>
+  </section>
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Research inquiries</p>
+      <h2>Start with a question</h2>
+    </div>
+    <div>
+      <p>
+        For a first conversation, prepare a short description of the question
+        and your area of expertise. Leave out case notes, participant details
+        and confidential datasets.
+      </p>
+      <ReadingLink href="/contact#research">
+        Research collaboration contact
+      </ReadingLink>
+      <p class="meta">
+        {"Email only a nonconfidential outline. We do not accept research data or participant applications."}
+      </p>
+    </div>
+  </section>
+</ResearchLayout>
