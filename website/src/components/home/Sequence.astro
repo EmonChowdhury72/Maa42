@@ -1,0 +1,37 @@
+---
+import { pillars, steps } from "../../config/home";
+interface Props {
+  journey?: boolean;
+}
+const { journey } = Astro.props;
+const title = journey ? "how" : "explore";
+const List = journey ? "ol" : "ul";
+---
+
+<section
+  id={title}
+  tabindex="-1"
+  class:list={["sequence", "space", journey ? "journey" : "approach"]}
+  aria-labelledby={title + "-title"}
+>
+  <div class="inner">
+    <p class="kicker">{journey ? "How it works" : "Our approach"}</p>
+    <h2 id={title + "-title"}>
+      {journey
+        ? "From a daily check-in to your next visit."
+        : "What we’re building at Maa42."}
+    </h2>
+    <List>
+      {(journey ? steps : pillars).map(({ icon: Icon, title, text }, index) => (
+        <li>
+          <div class="sequence-icon">
+            {journey && <span>0{index + 1}</span>}
+            <Icon size={32} aria-hidden="true" />
+          </div>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </List>
+  </div>
+</section>

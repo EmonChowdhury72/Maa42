@@ -1,0 +1,34 @@
+---
+import type { Person } from "../../config/institution/records";
+interface Props {
+  people: Person[];
+}
+const { people } = Astro.props;
+---
+
+{people.map((person) => (
+  <article class="bio">
+    {person.portrait && (
+      <img
+        alt={person.name}
+        loading="lazy"
+        src={person.portrait}
+        width="320"
+        height="400"
+      />
+    )}
+    <div>
+      <p class="rubric">{person.group}</p>
+      <h2>{person.name}</h2>
+      <p>
+        <strong>{person.designation}</strong>
+      </p>
+      <p>{person.bio}</p>
+      {person.professionalURL && (
+        <a class="text-link" href={person.professionalURL} rel="noreferrer">
+          Professional profile for {person.name}
+        </a>
+      )}
+    </div>
+  </article>
+))}

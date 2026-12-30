@@ -1,0 +1,40 @@
+---
+import PublicShell from "./PublicShell.astro";
+import { groups, pathOf } from "../config/navigation";
+import "../../fonts/source-serif-4/index.css";
+import "../../fonts/source-serif-4/wght-italic.css";
+import "../styles/institution/base.css";
+interface Props {
+  title: string;
+  description: string;
+  group?: "company" | "resources";
+}
+const { title, description, group } = Astro.props;
+const nav = groups.find((g) => g.id === group);
+const path = pathOf(Astro.url.pathname);
+const short: Record<string, string> = {
+  "Resources Overview": "Overview",
+  "Maternal Health Library": "Health library",
+  "Careers & Internships": "Careers",
+};
+---
+
+<PublicShell title={title} description={description}>
+  <Fragment slot="head">
+    <slot name="head" />
+  </Fragment>
+  <div class="institutional">
+    {nav && (
+      <nav aria-label={nav.label + " pages"} class="section-index">
+        <div class="measure">
+          {nav.links.map(({ label, href }) => (
+            <a aria-current={path === href ? "page" : undefined} href={href}>
+              {short[label] || label}
+            </a>
+          ))}
+        </div>
+      </nav>
+    )}
+    <slot />
+  </div>
+</PublicShell>

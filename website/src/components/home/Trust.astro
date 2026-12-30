@@ -1,0 +1,28 @@
+---
+import { ShieldCheck } from "@lucide/astro";
+import { safety } from "../../config/home";
+import Action from "./Action.astro";
+---
+
+<section
+  class="inner split safety space"
+  id="safety"
+  aria-labelledby="safety-title"
+>
+  <div>
+    <ShieldCheck size={42} color="var(--teal)" aria-hidden="true" />
+    <h2 id="safety-title">Safety &amp; privacy</h2>
+    <Action
+      link={{ label: "Safety & Responsible AI", href: safety.href }}
+      kind="text"
+    />
+  </div>
+  <div>
+    {safety.points.map(([title, text]) => (
+      <div class="principle">
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,112 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Lines from "../../components/institution/Lines.astro";
+import Link from "../../components/institution/Link.astro";
+import { company } from "../../config/institution/company";
+import "../../styles/institution/about.css";
+---
+
+<Institution
+  title="About Maa42 | Maternal technology from Dhaka"
+  description={company.purpose}
+  group="company"
+>
+  <header class="dhaka">
+    <div class="measure">
+      <p class="rubric">About Maa42</p>
+      <h1>
+        Building a better future for <em>maternal health.</em>
+      </h1>
+      <p class="standfirst">{company.purpose}</p>
+      <Link href="#timeline" primary>
+        Our story
+      </Link>
+    </div>
+    <img
+      src="/company/dhaka-1440.webp"
+      srcset="/company/dhaka-960.webp 960w, /company/dhaka-1440.webp 1440w, /company/dhaka-1983.webp 1983w"
+      sizes="(max-width: 720px) 130vw, 100vw"
+      width="1983"
+      height="793"
+      alt="AI-generated illustration of a mother with her baby looking out over the Dhaka riverfront."
+      fetchpriority="high"
+    />
+  </header>
+  <section class="measure block split" id="timeline" tabindex="-1">
+    <div>
+      <p class="rubric">Our beginning</p>
+      <h2>
+        Founded in {company.city}, <em>{company.founded}</em>
+      </h2>
+    </div>
+    <div>
+      <p class="standfirst">
+        A mother leaves an appointment. Later that evening she remembers a
+        question. By the next visit, she has a week of changes to explain.
+      </p>
+      <p>
+        Maa42 began in {company.country} with a focus on those hours between
+        visits. Keeping notes, knowing what to ask and deciding what to share
+        with family can all fall to a mother while she is recovering.
+      </p>
+      <p>
+        Our beta brings everyday questions, recovery tracking and support from
+        trusted people into one place. It provides information and
+        organizational tools. Medical decisions belong with mothers and their
+        healthcare professionals.
+      </p>
+      <Link href="/product">Explore the beta</Link>
+    </div>
+  </section>
+  <section id="mission" tabindex="-1" class="tint">
+    <div class="measure block intentions">
+      <div>
+        <h2 class="rubric">Our mission</h2>
+        <p>{company.mission}</p>
+      </div>
+      <div>
+        <h2 class="rubric">Our vision</h2>
+        <p>{company.vision}</p>
+      </div>
+    </div>
+  </section>
+  <section class="measure block split">
+    <div>
+      <p class="rubric">How we build</p>
+      <h2>
+        Technology that leaves room for <em>human judgment</em>
+      </h2>
+      <p>
+        Over time, we aim to evaluate our tools with independent expertise and
+        make them easier to use across different languages, devices and family
+        settings.
+      </p>
+      <Link href="/research">Research priorities</Link>
+    </div>
+    <Lines rows={company.principles} />
+  </section>
+  <section class="paper">
+    <div class="measure block split">
+      <div>
+        <p class="rubric">Company</p>
+        <h2>
+          People and <em>purpose</em>
+        </h2>
+      </div>
+      <div class="directory-links">
+        <div id="team" tabindex="-1">
+          <Link href="/about/leadership">Leadership</Link>
+        </div>
+        <div id="advisory" tabindex="-1">
+          <Link href="/about/advisory-council">Advisory Council</Link>
+        </div>
+        <div>
+          <Link href="/careers">Careers and internships</Link>
+        </div>
+        <div>
+          <Link href="/contact#partnerships">Strategic partnerships</Link>
+        </div>
+      </div>
+    </div>
+  </section>
+</Institution>

@@ -1,0 +1,106 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Link from "../../components/institution/Link.astro";
+import { faq } from "../../config/institution/faq";
+import { ArrowRight, BookOpen, MessagesSquare, Newspaper } from "@lucide/astro";
+import heading from "../../../fonts/manrope/files/manrope-latin-wght-normal.woff2?url";
+import italic from "../../../fonts/source-serif-4/files/source-serif-4-latin-wght-italic.woff2?url";
+const channels = [
+  {
+    icon: BookOpen,
+    title: "Maternal Health Library",
+    href: "/resources/maternal-health",
+    text: "Browse planned education topics and learn how clinical review would work.",
+  },
+  {
+    icon: Newspaper,
+    title: "Insights",
+    href: "/resources/insights",
+    text: "Read about product design, technology and the choices behind Maa42.",
+  },
+  {
+    icon: MessagesSquare,
+    title: "Frequently asked questions",
+    href: "/faq",
+    text: "Find answers about the beta, privacy and opportunities to contribute.",
+  },
+];
+---
+
+<Institution
+  title="Resources | Education, insights and FAQs"
+  description="Find Maa42’s maternal health education topics, company perspectives and answers about the app, research and professional contributions."
+  group="resources"
+>
+  <Fragment slot="head">
+    {[heading, italic].map((href) => (
+      <link
+        rel="preload"
+        href={href}
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+      />
+    ))}
+  </Fragment>
+  <header class="resource-cover paper">
+    <div class="measure">
+      <div>
+        <p class="rubric">Resources</p>
+        <h1>
+          Information for mothers <em>and families.</em>
+        </h1>
+        <p class="standfirst">
+          Find out what the beta can do, how we approach maternal health
+          education and where to look for answers about Maa42.
+        </p>
+        <Link href="/faq" primary>
+          Browse FAQs
+        </Link>
+      </div>
+      <img
+        width="1200"
+        height="900"
+        src="/home/pregnancy-1200.webp"
+        srcset="/home/pregnancy-640.webp 640w, /home/pregnancy-1200.webp 1200w"
+        sizes="(max-width:720px) 90vw, 44vw"
+        alt="AI-generated illustration of an expectant mother resting her hands on her belly."
+        fetchpriority="high"
+      />
+    </div>
+  </header>
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Explore</p>
+      <h2>
+        Where to <em>begin</em>
+      </h2>
+    </div>
+    <div class="directory-links">
+      {channels.map(({ icon: Icon, title, href, text }) => (
+        <div>
+          <a class="text-link forward" href={href}>
+            <Icon size={25} aria-hidden="true" />
+            {title}
+            <ArrowRight size={19} aria-hidden="true" />
+          </a>
+          <p>{text}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="tint">
+    <div class="measure block split">
+      <h2>Common questions</h2>
+      <div class="directory-links">
+        {faq
+          .filter(({ id }) => ["beta", "product", "safety"].includes(id))
+          .map(({ id, items }) => (
+            <div>
+              <Link href={"/faq#" + id}>{items[0].question}</Link>
+            </div>
+          ))}
+      </div>
+    </div>
+  </section>
+</Institution>

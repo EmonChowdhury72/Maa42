@@ -1,0 +1,25 @@
+---
+interface Props {
+  eyebrow: string;
+  heading: string;
+  accent?: string;
+  summary: string;
+}
+const { eyebrow, heading, accent, summary } = Astro.props;
+---
+
+<header class="folio-intro">
+  <div class="measure split">
+    <div>
+      <p class="rubric">{eyebrow}</p>
+      <h1>
+        {heading}
+        {accent && <em> {accent}</em>}
+      </h1>
+    </div>
+    <div>
+      <p class="standfirst">{summary}</p>
+      <slot />
+    </div>
+  </div>
+</header>

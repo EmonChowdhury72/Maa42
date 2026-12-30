@@ -1,0 +1,43 @@
+---
+import { ChevronDown } from "@lucide/astro";
+import { groups, contact, activeGroup } from "../config/navigation";
+interface Props {
+  mode: "desktop" | "mobile";
+  path: string;
+}
+const { mode, path } = Astro.props;
+const active = activeGroup(path);
+---
+
+<nav
+  class:list={["groups", mode]}
+  aria-label={mode === "desktop" ? "Main" : "Mobile"}
+>
+  {groups.map((group) => (
+    <details
+      data-group={group.id}
+      name={mode + "-groups"}
+      data-active={active === group.id ? "true" : undefined}
+    >
+      <summary>
+        {group.label}
+        <ChevronDown size={16} aria-hidden="true" />
+      </summary>
+      <div class="choices">
+        {group.links.map(({ href, icon: Glyph, label }) => (
+          <a href={href} aria-current={path === href ? "page" : undefined}>
+            <Glyph size={18} aria-hidden="true" />
+            {label}
+          </a>
+        ))}
+      </div>
+    </details>
+  ))}
+  <a
+    class="contact"
+    href={contact.href}
+    aria-current={contact.href === path ? "page" : undefined}
+  >
+    {contact.label}
+  </a>
+</nav>

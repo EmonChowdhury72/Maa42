@@ -1,0 +1,259 @@
+---
+import PublicShell from "../../layouts/PublicShell.astro";
+import {
+  ArrowRight,
+  Stethoscope,
+  GraduationCap,
+  BookOpen,
+  FileSearch,
+  MessagesSquare,
+} from "@lucide/astro";
+import "../../../fonts/source-serif-4/wght-italic.css";
+import "../../styles/network.css";
+
+export function getStaticPaths() {
+  return [undefined, "join", "doctors", "students", "medical-students"].map(
+    (section) => ({ params: { section } }),
+  );
+}
+const { section } = Astro.params;
+const overview = !section;
+const join = section === "join";
+const paths = [
+  {
+    label: "Doctor",
+    url: "/professionals/doctors",
+    icon: Stethoscope,
+    title: "Bring clinical insight to",
+    accent: "maternal education.",
+    intro:
+      "Help families in Bangladesh find clearer answers during pregnancy and after birth. Doctors could help translate evidence into everyday language.",
+    eligibility:
+      "Doctors with current registration in their jurisdiction and an interest in maternal health.",
+    proof:
+      "With your permission, a verifier would check your registration, scope, restrictions and expiry with the issuing professional authority. Declare a specialty only if it applies.",
+    work: [
+      [
+        "Review education materials",
+        "Check an explanation of postpartum recovery for accuracy. Flag missing context and make the limits of the evidence clear.",
+      ],
+      [
+        "Explore research questions",
+        "Identify gaps in maternal health literature and propose questions for future studies. Research involving people would need separate ethics approval.",
+      ],
+      [
+        "Guide contributors",
+        "Help student writers improve a draft. Mentoring requires a separate assignment. Disclose conflicts and keep all case details out of your work.",
+      ],
+    ],
+    limit:
+      "Registration or approval gives no authority to diagnose, prescribe or deliver care through Maa42.",
+  },
+  {
+    label: "Medical Student",
+    url: "/professionals/students",
+    icon: GraduationCap,
+    title: "Learn to make evidence",
+    accent: "useful to families.",
+    intro:
+      "Explore pregnancy and postpartum health alongside your medical studies. The proposed pathway pairs supervised writing with practice reading research.",
+    eligibility:
+      "Medical students currently enrolled in a degree program at a medical college or university.",
+    proof:
+      "With your permission, a verifier would confirm your program, year and current enrollment with your institution. An academic email alone is insufficient.",
+    work: [
+      [
+        "Read published research",
+        "Practice finding public studies, comparing methods and noting uncertainty in a summary for your supervisor.",
+      ],
+      [
+        "Draft family resources",
+        "Turn a complex term into a plain-language explanation. A named supervisor must review every draft before it can go further.",
+      ],
+      [
+        "Learn through feedback",
+        "Discuss editorial changes with your supervisor and revise your work. Participation depends on supervision and current enrollment.",
+      ],
+    ],
+    limit:
+      "Students cannot diagnose, prescribe, give independent clinical advice, contact patients or access patient information.",
+  },
+];
+const focus = paths[section === "doctors" ? 0 : 1];
+const roles = overview || join ? paths : [focus];
+const icons = [BookOpen, FileSearch, MessagesSquare];
+const title = overview
+  ? "Professional Network"
+  : join
+    ? "Participation"
+    : "For " + focus.label + "s";
+const intro = overview
+  ? "Maa42 is building a network of doctors and medical students to make pregnancy and postpartum information clearer for families in Bangladesh."
+  : join
+    ? "Review the proposed eligibility and supervision requirements. Applications are closed."
+    : focus.intro;
+const steps = [
+      [
+        "Pathway selection",
+        "A future applicant would choose the doctor or student pathway and verify their email.",
+      ],
+      [
+        "Background",
+        "The applicant would describe their training, interests and availability.",
+      ],
+      [
+        "Credential review",
+        overview || join
+          ? "A designated verifier would check registration or enrollment with the appropriate authority or institution."
+          : focus.proof,
+      ],
+      [
+        "Decision and orientation",
+        "An independent review would precede any orientation or limited assignment. Approval would confer no clinical privileges.",
+      ],
+    ];
+---
+
+<PublicShell title={title} description={intro}>
+  <div class="network">
+    <section class:list={["net-top", { overview }]}>
+      <div class="limit">
+        <div>
+          <p class="net-tag">{title}</p>
+          <h1>
+            {overview
+              ? "Share your knowledge."
+              : join
+                ? "How participation"
+                : focus.title}{" "}
+            <em>
+              {overview
+                ? "Support mothers."
+                : join
+                  ? "would work."
+                  : focus.accent}
+            </em>
+          </h1>
+          <p class="net-intro">{intro}</p>
+          <div class="net-links">
+            {roles.map(({ url, label, icon: Icon }, i) => (
+              <a
+                class:list={["btn", i ? "secondary" : "primary"]}
+                href={
+                  overview || join ? url : "#opportunities"
+                }
+              >
+                <Icon size={19} aria-hidden="true" />
+                {overview || join ? "For " + label + "s" : "Proposed opportunities"}
+              </a>
+            ))}
+          </div>
+          <p class="note">Applications are closed. Please do not send credentials.</p>
+        </div>
+        {overview ? (
+          <figure>
+            <img
+              src="/home/discussion-1200.webp"
+              srcset="/home/discussion-640.webp 640w, /home/discussion-1200.webp 1200w"
+              sizes="(max-width: 900px) 100vw, 46vw"
+              width="1200"
+              height="900"
+              alt="Two women discussing a draft at a sunlit table"
+              fetchpriority="high"
+            />
+            <figcaption>Illustrative scene · AI-generated</figcaption>
+          </figure>
+        ) : (
+          <aside>
+            <p class="net-tag">Eligibility</p>
+            {roles.map(({ label, eligibility, url }) => (
+              <div>
+                <h2>{label}s</h2>
+                <p>{eligibility}</p>
+                {join && (
+                  <a class="text-link" href={url}>
+                    Explore this path{" "}
+                    <ArrowRight size={16} aria-hidden="true" />
+                  </a>
+                )}
+              </div>
+            ))}
+            {!join && <p>{focus.limit}</p>}
+          </aside>
+        )}
+      </div>
+    </section>
+    {!join && (
+      <section class="limit net-band" id="opportunities" tabindex="-1">
+        <p class="net-tag">Proposed opportunities</p>
+        <h2>
+          {overview ? "How you could contribute" : "What you could work on"}
+        </h2>
+        <div class="net-columns">
+          {(overview
+            ? [
+                [
+                  "Health education",
+                  "Write a guide for a family preparing for life after birth, with clear explanations in everyday language.",
+                ],
+                [
+                  "Research collaboration",
+                  "Compare published studies on maternal wellbeing and identify questions that need further investigation.",
+                ],
+                [
+                  "Editorial review",
+                  "Doctors could review educational resources and help supervised student contributors improve their drafts.",
+                ],
+              ]
+            : focus.work
+          ).map(([heading, copy], i) => {
+            const Icon = icons[i];
+            return (
+              <div>
+                <Icon aria-hidden="true" size={30} />
+                <h3>{heading}</h3>
+                <p>{copy}</p>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    )}
+    <section class="net-steps">
+      <div class="limit net-band">
+        <div>
+          <p class="net-tag">
+            {"Proposed process"}
+          </p>
+          <h2>From interest to review</h2>
+          {overview &&
+            paths.map(({ eligibility, label, url }) => (
+              <p>
+                <a href={url}>{label}s</a> · {eligibility}
+              </p>
+            ))}
+          <p>
+            {"We do not accept applications, documents or patient details through this website."}
+          </p>
+          <a
+            class="btn primary"
+            href={
+              join ? "/professionals" : "/professionals/join"
+            }
+          >
+            {join ? "Network overview" : "Participation criteria"}{" "}
+            <ArrowRight size={17} aria-hidden="true" />
+          </a>
+        </div>
+        <ol>
+          {steps.map(([heading, copy]) => (
+            <li>
+              <h3>{heading}</h3>
+              <p>{copy}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  </div>
+</PublicShell>

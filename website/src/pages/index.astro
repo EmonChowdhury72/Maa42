@@ -1,0 +1,43 @@
+---
+import PublicShell from "../layouts/PublicShell.astro";
+import Hero from "../components/home/Hero.astro";
+import Story from "../components/home/Story.astro";
+import Sequence from "../components/home/Sequence.astro";
+import Products from "../components/home/Products.astro";
+import Research from "../components/home/Research.astro";
+import Trust from "../components/home/Trust.astro";
+import Invitation from "../components/home/Invitation.astro";
+import { hero, gap, professionals } from "../config/home";
+import "../../fonts/source-serif-4/wght-italic.css";
+import "../styles/home.css";
+import manrope from "../../fonts/manrope/files/manrope-latin-wght-normal.woff2?url";
+import serif from "../../fonts/source-serif-4/files/source-serif-4-latin-wght-italic.woff2?url";
+---
+
+<PublicShell
+  title={hero.title}
+  description="Explore Maa42’s maternal health beta for pregnancy and the first 42 days after birth, our plans for research and ways for professionals to contribute."
+>
+  <Fragment slot="head">
+    {[manrope, serif].map((font) => (
+      <link
+        rel="preload"
+        href={font}
+        as="font"
+        type="font/woff2"
+        crossorigin="anonymous"
+      />
+    ))}
+  </Fragment>
+  <div class="home">
+    <Hero />
+    <Story id="gap" story={gap} />
+    <Sequence />
+    <Products />
+    <Sequence journey />
+    <Story id="professionals" story={professionals} flip />
+    <Research />
+    <Trust />
+    <Invitation />
+  </div>
+</PublicShell>

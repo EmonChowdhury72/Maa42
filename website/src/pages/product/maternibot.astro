@@ -1,0 +1,42 @@
+---
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import Precaution from "../../components/products/Precaution.astro";
+import { ShieldAlert } from "@lucide/astro";
+---
+
+<ProductLayout
+  title="MaterniBot | Prototype privacy notice"
+  description="MaterniBot is a separate companion prototype under privacy review. Other users may see entries. Do not enter personal or health information."
+>
+  <article class="prototype band">
+    <p class="eyeline">Under development</p>
+    <h1>MaterniBot</h1>
+    <aside aria-labelledby="risk" class="notice">
+      <ShieldAlert size={26} aria-hidden="true" />
+      <div>
+        <h2 id="risk">Privacy review in progress</h2>
+        <p>
+          Other users may be able to see entries on the MaterniBot screen.{" "}
+          <strong>Do not enter personal or health information.</strong>
+        </p>
+      </div>
+    </aside>
+    <h2>What is MaterniBot?</h2>
+    <p>
+      MaterniBot is a companion prototype intended for reminders, symptom
+      logging and device readings. Sophia AI is a separate tool for asking
+      general maternal health questions.
+    </p>
+    <h2>What remains unverified?</h2>
+    <p>
+      Device availability, measurement accuracy and the separation of entries
+      between users have not been independently verified. The privacy review
+      remains open.
+    </p>
+    <p>
+      Do not rely on the prototype for medical decisions or monitoring. Take
+      health concerns to a qualified healthcare professional.
+    </p>
+  </article>
+  <Precaution />
+</ProductLayout>

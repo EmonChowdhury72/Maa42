@@ -1,0 +1,21 @@
+---
+interface Props {
+  label: string;
+  lead: string;
+  accent: string;
+  description: string;
+}
+const { label, lead, accent, description } = Astro.props;
+---
+
+<header class="study-heading">
+  <div class="reading-width">
+    <div>
+      <p class="byline">{label}</p>
+      <h1>
+        {lead} <em>{accent}</em>
+      </h1>
+    </div>
+    <p class="deck">{description}</p>
+  </div>
+</header>

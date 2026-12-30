@@ -1,0 +1,49 @@
+---
+import { Info } from "@lucide/astro";
+import Action from "./Action.astro";
+import Screen from "./Screen.astro";
+import { products, prototypeWarning } from "../../config/home";
+---
+
+<section class="ecosystem space" id="products" aria-labelledby="product-title">
+  <div class="inner">
+    <p class="kicker">Inside the Maa42 beta</p>
+    <h2 id="product-title">Everyday tools for mothers.</h2>
+    <fieldset class="tour">
+      <legend class="visually-hidden">Choose a product to explore</legend>
+      <div class="switches">
+        {products.map(({ label, id, icon: Icon }, i) => (
+          <label>
+            <input
+              type="radio"
+              name="product"
+              value={id}
+              checked={i === 0}
+              aria-controls={"panel-" + id}
+            />
+            <span>
+              <Icon size={18} aria-hidden="true" />
+              {label}
+            </span>
+          </label>
+        ))}
+      </div>
+      <div class="panels" aria-live="polite">
+        {products.map(({ label, id, href, text }) => (
+          <article id={"panel-" + id} class="product-panel">
+            <div class="product-story">
+              <h3>{label}</h3>
+              <p>{text}</p>
+              <Action link={{ label: "Explore " + label, href }} kind="text" />
+            </div>
+            <Screen id={id} label={label} />
+          </article>
+        ))}
+      </div>
+    </fieldset>
+    <p class="warning">
+      <Info size={18} aria-hidden="true" />
+      {prototypeWarning}
+    </p>
+  </div>
+</section>

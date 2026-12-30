@@ -1,0 +1,70 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Link from "../../components/institution/Link.astro";
+import Articles from "../../components/institution/Articles.astro";
+import { insightTypes } from "../../config/institution/records";
+---
+
+<Institution
+  title="Insights | Company and technology"
+  description="Read Maa42’s editorial perspectives on technology, product decisions and maternal health. Find scientific publications in the separate research library."
+  group="resources"
+>
+  <header class="measure journal">
+    <p class="rubric">Company perspectives</p>
+    <h1>Insights</h1>
+    <p class="standfirst">
+      The thinking behind our products and the questions that shape them.
+    </p>
+  </header>
+  <section class="paper">
+    <div class="measure block">
+      <Articles kind="insight">
+        <article class="split">
+          <div>
+            <p class="rubric">Technology perspective</p>
+            <h2>
+              Why an AI summary needs a <em>second look</em>
+            </h2>
+          </div>
+          <div>
+            <p class="standfirst">
+              Imagine bringing a week of scattered notes to a short appointment.
+              A summary could help organize the conversation. What if it leaves
+              out the one detail you most wanted to discuss?
+            </p>
+            <p>
+              An AI draft can read smoothly even when it misses context. The
+              distinction matters in Maa42’s beta, where a summary can draw on a
+              recent entry without capturing a whole week.
+            </p>
+            <p>
+              Good design should make it easy to tell what went into a draft,
+              check it against the original and decide whether to share it.
+              Those are design goals we want to evaluate with care.
+            </p>
+            <Link href="/product/care-circle">
+              How sharing works in the beta
+            </Link>
+          </div>
+        </article>
+      </Articles>
+    </div>
+  </section>
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Editorial scope</p>
+      <h2>What belongs here</h2>
+      <p>
+        Insights covers company news and perspectives. Scientific publications
+        have a separate review and attribution process.
+      </p>
+      <Link href="/research/publications">Research publications</Link>
+    </div>
+    <ul class="plain-list">
+      {insightTypes.map((type) => (
+        <li>{type}</li>
+      ))}
+    </ul>
+  </section>
+</Institution>

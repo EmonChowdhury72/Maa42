@@ -1,0 +1,15 @@
+---
+interface Props {
+  rows: readonly (readonly [string, string])[];
+}
+const { rows } = Astro.props;
+---
+
+<dl class="folio-lines">
+  {rows.map(([title, copy]) => (
+    <div>
+      <dt>{title}</dt>
+      <dd>{copy}</dd>
+    </div>
+  ))}
+</dl>

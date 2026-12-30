@@ -1,0 +1,73 @@
+---
+import ResearchLayout from "../../layouts/ResearchLayout.astro";
+import Publication from "../../components/research/Publication.astro";
+import ReadingLink from "../../components/research/ReadingLink.astro";
+import { publications, formats } from "../../config/publications";
+import { BookOpen } from "@lucide/astro";
+---
+
+<ResearchLayout
+  title="Publications | Research library"
+  description="Publication status, attribution requirements and the types of scientific work eligible for Maa42’s research library."
+>
+  <header class="reading-width library-title">
+    <p class="byline">Research library</p>
+    <h1>Publications</h1>
+    <p class="deck">
+      This library is reserved for work with a verified Maa42 contribution and a
+      source readers can check.
+    </p>
+  </header>
+  {publications.length ? (
+    <section class="reading-width results">
+      <h2>Latest publications</h2>
+      {publications.map((record) => (
+        <Publication record={record} />
+      ))}
+    </section>
+  ) : (
+    <section class="reading-width library-empty">
+      <BookOpen size={44} stroke-width={1.35} aria-hidden="true" />
+      <div>
+        <h2>No verified Maa42 publications yet</h2>
+        <p>
+          While the research program takes shape, you can explore the questions
+          we propose to study and the methods we would use.
+        </p>
+        <ReadingLink href="/research#priorities">
+          Explore the research questions
+        </ReadingLink>
+      </div>
+    </section>
+  )}
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Library guide</p>
+      <h2>How to read a record</h2>
+      <p>
+        Each entry would identify the authors, date, venue, research area and
+        review status, with an abstract and a link to the original source.
+      </p>
+      <ReadingLink href="/research/methodology">
+        Review the proposed methods
+      </ReadingLink>
+    </div>
+    <div>
+      <h3>Publication types</h3>
+      <ul class="types">
+        {formats.map((type) => (
+          <li>{type}</li>
+        ))}
+      </ul>
+      <p>
+        A protocol describes a plan. A preprint can share preliminary findings
+        before peer review. Neither should be treated as proof of clinical
+        effectiveness.
+      </p>
+      <p>
+        Independent work by a founder or contributor belongs here only if
+        Maa42’s role in that specific work can be confirmed.
+      </p>
+    </div>
+  </section>
+</ResearchLayout>

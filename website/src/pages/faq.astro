@@ -1,0 +1,48 @@
+---
+import Institution from "../layouts/Institution.astro";
+import { faq } from "../config/institution/faq";
+import Link from "../components/institution/Link.astro";
+import { Plus } from "@lucide/astro";
+---
+
+<Institution
+  title="Frequently asked questions | Maa42 beta and safety"
+  description="Answers about Maa42, the beta application, professional registration, research, privacy, safety and general inquiries."
+  group="resources"
+>
+  <header class="paper">
+    <div class="measure journal">
+      <p class="rubric">Resources</p>
+      <h1>
+        Frequently asked <em>questions</em>
+      </h1>
+    </div>
+  </header>
+  <div class="measure block contents">
+    <nav aria-label="FAQ topics">
+      <p class="rubric">Topics</p>
+      {faq.map(({ id, topic }) => (
+        <a href={"#" + id}>{topic}</a>
+      ))}
+    </nav>
+    <div>
+      {faq.map(({ id, topic, items }) => (
+        <section class="faq-group" id={id} tabindex="-1">
+          <h2>{topic}</h2>
+          <div class="folds">
+            {items.map(({ question, answer, href, label }, i) => (
+              <details open={i === 0 && id === "company"}>
+                <summary>
+                  {question}
+                  <Plus size={19} aria-hidden="true" />
+                </summary>
+                <p>{answer}</p>
+                <Link href={href}>{label}</Link>
+              </details>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Institution>

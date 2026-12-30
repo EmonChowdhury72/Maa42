@@ -1,0 +1,55 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Intro from "../../components/institution/Intro.astro";
+import Lines from "../../components/institution/Lines.astro";
+import Link from "../../components/institution/Link.astro";
+import People from "../../components/institution/People.astro";
+import { leadership } from "../../config/institution/records";
+import { leadershipAreas } from "../../config/institution/company";
+---
+
+<Institution
+  title="Leadership | Company"
+  description="How Maa42 approaches company direction, product decisions, engineering and clinical research oversight."
+  group="company"
+>
+  <Intro
+    eyebrow="Maa42 · Company"
+    heading="Leadership"
+    summary="Building a tool for mothers means being clear about who makes product decisions, who evaluates the evidence and when to seek outside expertise."
+  />
+  {leadership.length > 0 && (
+    <section class="measure block">
+      <People people={leadership} />
+    </section>
+  )}
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Responsibilities</p>
+      <h2>
+        How decisions <em>fit together</em>
+      </h2>
+      <p>
+        These are the responsibilities we want leadership to cover as Maa42
+        grows.
+      </p>
+      <Link href="/about#mission">Our mission and vision</Link>
+    </div>
+    <Lines rows={leadershipAreas} />
+  </section>
+  <section class="tint">
+    <div class="measure block split">
+      <h2>Where clinical review matters</h2>
+      <div>
+        <p>
+          A team can test whether an interface works. Evaluating whether the
+          information it presents is clinically appropriate requires qualified
+          reviewers and a separate review process.
+        </p>
+        <Link href="/research/clinical-research-unit">
+          Proposed Clinical Research Unit
+        </Link>
+      </div>
+    </div>
+  </section>
+</Institution>

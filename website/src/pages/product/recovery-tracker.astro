@@ -1,0 +1,87 @@
+---
+import ProductLayout from "../../layouts/ProductLayout.astro";
+import OpenApp from "../../components/OpenApp.astro";
+import Guide from "../../components/products/Guide.astro";
+import Selector from "../../components/products/Selector.astro";
+import { days, circle } from "../../config/products";
+import { CalendarDays, Heart, NotebookPen } from "@lucide/astro";
+---
+
+<ProductLayout
+  title="Recovery Tracker | The first 42 days"
+  description="Explore an illustrative 42-day postpartum calendar, temporary check-in sliders and separate mood notes in the Maa42 Recovery Tracker beta."
+>
+  <section class="feature calendar" data-examples>
+    <div class="frame">
+      <div class="lead">
+        <p class="eyeline">Recovery Tracker · Available in Beta</p>
+        <h1>
+          Your recovery, <em>one day at a time.</em>
+        </h1>
+        <p>
+          Follow the first 42 days after birth. Check in with yourself and keep
+          mood notes to discuss at your next visit. Recovery has no deadline.
+        </p>
+        <div class="action-row">
+          <OpenApp safety />
+        </div>
+      </div>
+      <div class="calendar-art">
+        <div class="planner">
+          <div class="planner-title">
+            <CalendarDays size={22} aria-hidden="true" />
+            Postpartum calendar
+          </div>
+          <div aria-live="polite">
+            {days.map((day) => (
+              <div data-example aria-hidden={day !== 9} class="dashboard">
+                <div class="day-circle" data-day={day}>
+                  <strong>Day {day}</strong>
+                  <span>of 42</span>
+                </div>
+                <div class="grid-days">
+                  <div aria-hidden="true">
+                    {Array.from({ length: 42 }, (_, i) => (
+                      <i
+                        class:list={{
+                          past: i + 1 <= day,
+                          today: i + 1 === day,
+                        }}
+                      ></i>
+                    ))}
+                  </div>
+                  <span>
+                    {42 - day} {42 - day === 1 ? "day" : "days"} remaining
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+          <Selector
+            label="Show a fictional calendar day"
+            choices={days.map((day) => "Day " + day)}
+            selected={1}
+          />
+          <div class="planner-row">
+            <Heart size={18} aria-hidden="true" />
+            Daily check-in<span>Temporary</span>
+          </div>
+          <div class="planner-row">
+            <NotebookPen size={18} aria-hidden="true" />
+            Mood notes<span>Save separately</span>
+          </div>
+        </div>
+        <p class="sample">Illustrative calendar · Fictional data</p>
+      </div>
+    </div>
+  </section>
+  <Guide mode="tracker" heading="What you can track and keep." next={circle}>
+    <img
+      src="/home/pregnancy-640.webp"
+      loading="lazy"
+      width="640"
+      height="480"
+      alt="An expectant mother resting her hand on her belly. AI-generated illustration."
+    />
+  </Guide>
+</ProductLayout>

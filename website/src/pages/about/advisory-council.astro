@@ -1,0 +1,54 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Intro from "../../components/institution/Intro.astro";
+import Lines from "../../components/institution/Lines.astro";
+import Link from "../../components/institution/Link.astro";
+import People from "../../components/institution/People.astro";
+import { advisors } from "../../config/institution/records";
+import { advisoryAreas } from "../../config/institution/company";
+---
+
+<Institution
+  title="Advisory Council | Company"
+  description="The proposed role of independent advisors in Maa42’s approach to maternal health, technology and research."
+  group="company"
+>
+  <Intro
+    eyebrow="Proposed council"
+    heading="Advisory"
+    accent="Council"
+    summary="We envision a council that would challenge our assumptions about maternal health technology and help us recognize risks we might otherwise miss."
+  />
+  {advisors.length > 0 && (
+    <section class="measure block">
+      <People people={advisors} />
+    </section>
+  )}
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Perspectives</p>
+      <h2>
+        Questions for future <em>advisors</em>
+      </h2>
+      <p>
+        These are areas where independent advice could help. No appointments are
+        announced here.
+      </p>
+    </div>
+    <Lines rows={advisoryAreas} />
+  </section>
+  <section class="paper">
+    <div class="measure block split">
+      <h2>Independence and accountability</h2>
+      <div>
+        <p>
+          We would define each advisor’s remit and term, record conflicts of
+          interest and agree on when to step back from a decision. Advisory
+          participation would grant no access to patient information or
+          authority to deliver care.
+        </p>
+        <Link href="/research/methodology">Explore research standards</Link>
+      </div>
+    </div>
+  </section>
+</Institution>

@@ -1,0 +1,77 @@
+---
+import Institution from "../../layouts/Institution.astro";
+import Intro from "../../components/institution/Intro.astro";
+import Link from "../../components/institution/Link.astro";
+import Articles from "../../components/institution/Articles.astro";
+import { subjects } from "../../config/institution/records";
+import { Plus } from "@lucide/astro";
+---
+
+<Institution
+  title="Maternal Health Library | Resources"
+  description="Explore upcoming topics in pregnancy, recovery, wellbeing, nutrition and family support, with a clinical review requirement for educational articles."
+  group="resources"
+>
+  <Intro
+    eyebrow="Education"
+    heading="Maternal Health"
+    accent="Library"
+    summary="We’re preparing a place for clear, professionally reviewed information about pregnancy, postpartum recovery and family life."
+  >
+    <Link href="#review">How we review articles</Link>
+  </Intro>
+  <section class="measure block split">
+    <div>
+      <p class="rubric">Planned coverage</p>
+      <h2>
+        Explore by <em>topic</em>
+      </h2>
+      <p>Open a topic to see what future guides could cover.</p>
+    </div>
+    <div class="folds">
+      {subjects.map(([title, copy]) => (
+        <details>
+          <summary>
+            {title}
+            <Plus size={19} aria-hidden="true" />
+          </summary>
+          <p>{copy}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+  <section class="tint">
+    <div class="measure block">
+      <Articles kind="education">
+        <div class="split">
+          <h2>Reviewed articles</h2>
+          <div>
+            <p class="standfirst">
+              No clinically reviewed guides are available here yet.
+            </p>
+            <p>
+              For a question about your own health, speak with a qualified
+              healthcare professional.
+            </p>
+            <Link href="/safety">Safety information</Link>
+          </div>
+        </div>
+      </Articles>
+    </div>
+  </section>
+  <section id="review" tabindex="-1" class="measure block split">
+    <h2>Before a guide appears</h2>
+    <div>
+      <p>
+        Each guide needs a named author, an appropriate clinical reviewer, a
+        review date and sources readers can check. Substantive changes require
+        another review.
+      </p>
+      <p>
+        The library is for general education. It cannot give individual medical
+        advice or provide emergency support.
+      </p>
+      <Link href="/medical-disclaimer">Medical disclaimer</Link>
+    </div>
+  </section>
+</Institution>

@@ -1,0 +1,82 @@
+---
+import ResearchLayout from "../../layouts/ResearchLayout.astro";
+import Masthead from "../../components/research/Masthead.astro";
+import IndexList from "../../components/research/IndexList.astro";
+import ReadingLink from "../../components/research/ReadingLink.astro";
+import { responsibilities } from "../../config/research";
+---
+
+<ResearchLayout
+  title="Clinical Research Unit | Proposed remit"
+  description="How a proposed Maa42 Clinical Research Unit could bring clinical, research and design perspectives to maternal health technology evaluation."
+>
+  <Masthead
+    label="Proposed structure"
+    lead="Clinical"
+    accent="Research Unit"
+    description="Maa42 proposes a unit to examine the safety and usefulness of maternal health technology. Its first task would be to decide which questions need investigation."
+  />
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">Remit</p>
+      <h2>What the unit would do</h2>
+      <p>
+        The unit is in planning. No clinical trials or participant recruitment
+        are announced here.
+      </p>
+      <ReadingLink href="/research#priorities">
+        View proposed priorities
+      </ReadingLink>
+    </div>
+    <IndexList items={responsibilities} />
+  </section>
+  <section class="wash">
+    <div class="reading-width chapter spread">
+      <div>
+        <p class="byline">Governance</p>
+        <h2>Who would be responsible?</h2>
+      </div>
+      <div class="digest">
+        <div>
+          <h3>Unit leadership</h3>
+          <p>
+            A lead would set the research agenda and oversee scientific
+            reporting. A deputy lead would coordinate proposals, document
+            decisions and arrange review.
+          </p>
+        </div>
+        <div>
+          <h3>Interdisciplinary review</h3>
+          <p>
+            Clinicians could assess risks, researchers could examine methods and
+            designers could test whether a message is clear. Independent ethics
+            review would follow the requirements of each project.
+          </p>
+        </div>
+        <div>
+          <h3>Limits of participation</h3>
+          <p>
+            Research involvement and Professional Network membership grant no
+            access to patient information or permission to provide care.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="reading-width chapter spread">
+    <div>
+      <p class="byline">A possible first project</p>
+      <h2>Reading a recovery summary</h2>
+    </div>
+    <div>
+      <p class="deck">
+        A proposed review could compare two fictional summaries of the same week
+        after birth. Would each help a mother find what changed, identify a
+        missing detail and prepare a question for her doctor?
+      </p>
+      <ReadingLink href="/research/methodology">
+        See how we would evaluate it
+      </ReadingLink>
+    </div>
+  </section>
+</ResearchLayout>

@@ -1,0 +1,40 @@
+---
+import Action from "./Action.astro";
+import OpenApp from "../OpenApp.astro";
+import { partnerships } from "../../config/home";
+---
+
+<section
+  id="partnerships"
+  aria-labelledby="partner-title"
+  class="partners space"
+>
+  <div class="inner split">
+    <div>
+      <p class="kicker">Partnerships</p>
+      <h2 id="partner-title">Work with Maa42.</h2>
+    </div>
+    <div>
+      <p>{partnerships.text}</p>
+      <Action link={partnerships} />
+    </div>
+  </div>
+</section>
+<section id="invitation" class="invitation" aria-labelledby="invite-title">
+  <img
+    loading="lazy"
+    decoding="async"
+    src="/embrace-small.webp"
+    width="1452"
+    height="484"
+    alt=""
+  />
+  <div class="inner">
+    <h2 id="invite-title">Explore Maa42’s tools.</h2>
+    <p>For pregnancy and the first 42 days after birth.</p>
+    <div class="actions">
+      <OpenApp />
+      <Action kind="text" link={{ label: "How it works", href: "#how" }} />
+    </div>
+  </div>
+</section>
